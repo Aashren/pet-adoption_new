@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Add Pet - PetAdopt{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1 class="form-title">Add New Pet</h1>
+    <form method="POST" class="auth-form">
+        <div class="form-group">
+            <label for="name">Pet Name</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="breed">Breed</label>
+                <input type="text" id="breed" name="breed" required>
+            </div>
+            <div class="form-group">
+                <label for="age">Age (years)</label>
+                <input type="number" id="age" name="age" min="0" max="20" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="energy_level">Energy Level</label>
+                <select id="energy_level" name="energy_level" required>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="size">Size</label>
+                <select id="size" name="size" required>
+                    <option value="small">Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>
+                <input type="checkbox" name="hypoallergenic"> Hypoallergenic
+            </label>
+        </div>
+        <div class="form-group">
+            <label for="personality">Personality Traits (comma separated)</label>
+            <textarea id="personality" name="personality" rows="3" placeholder="friendly, playful, calm"></textarea>
+        </div>
+        <button type="submit" class="btn">Add Pet</button>
+    </form>
+</div>
+{% endblock %}

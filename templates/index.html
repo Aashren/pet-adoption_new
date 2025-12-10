@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Find Your Perfect Pet Companion</h1>
+        <p class="hero-subtitle">Smart matching based on your lifestyle</p>
+        <a href="{{ url_for('pet_list') }}" class="cta-button">Browse Pets</a>
+    </div>
+</div>
+
+<div class="container">
+    <h2>Recently Added Pets</h2>
+    <div class="pet-grid">
+        {% for pet in pets %}
+        <div class="pet-card">
+            <div class="pet-image">
+                <img src="https://images.unsplash.com/photo-{{ range(1000,2000)|random }}?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="{{ pet.name }}">
+            </div>
+            <div class="pet-info">
+                <h3>{{ pet.name }}</h3>
+                <p><strong>Breed:</strong> {{ pet.breed }} | <strong>Age:</strong> {{ pet.age }} years</p>
+                <div class="pet-tags">
+                    <span class="tag">{{ pet.energy_level.title() }}</span>
+                    <span class="tag">{{ pet.size.title() }}</span>
+                    {% if pet.hypoallergenic %}
+                        <span class="tag hypo">Hypoallergenic</span>
+                    {% endif %}
+                </div>
+                <span class="status available">Available</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
